@@ -178,6 +178,18 @@
   <!-- Google Tag Manager -->
   {@html `
   \u003Cscript>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      personalization_storage: 'denied',
+      wait_for_update: 2000
+    });
     (function (w, d, s, l, i) {
         w[l] = w[l] || [];
         w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
@@ -203,7 +215,7 @@
     <!-- Google Tag Manager (noscript) -->
     <noscript>
       <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NP52NDFF"
+        src={`https://www.googletagmanager.com/ns.html?id=${PUBLIC_GOOGLE_TAG_MANAGER_TOKEN}`}
         height="0"
         width="0"
         title="Google Tag Manager"
