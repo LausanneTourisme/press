@@ -35,7 +35,6 @@ export const variables = defineEnvVars({
     schema: optional(v.pipe(v.string(), v.regex(/^GTM-[A-Z0-9]+$/, 'must look like "GTM-XXXX"')))
   },
   PUBLIC_BOTPOISON_PUBLICKEY: { public: true, schema: prefixed('pk_') },
-  PUBLIC_MANDRILL_API_KEY: { public: true, schema: text },
   PUBLIC_CLOUDINARY_CNAME: { public: true, schema: hostname },
   PUBLIC_CLOUDINARY_UPLOAD_PRESET: { public: true, schema: text },
   PUBLIC_MAPTILER_URL: { public: true, schema: url },
@@ -60,7 +59,6 @@ export const variables = defineEnvVars({
   APSIS_CONTENT_CREATOR_FORM_EVENT_VERSION_ID: { schema: digits },
   APSIS_MEDIA_COVERAGE_FORM_EVENT_VERSION_ID: { schema: digits },
 
-  ENABLE_MAILCHIMP: { schema: flag },
   MAIL_FROM: { schema: email },
   MAIL_TO: { schema: emails },
   MAIL_DEFAULT_RECIPIENTS: { schema: emails },

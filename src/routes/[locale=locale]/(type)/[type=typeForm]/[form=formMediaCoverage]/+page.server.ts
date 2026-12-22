@@ -183,7 +183,6 @@ const sendFormByEmail = async ({
 };
 
 const getImagesFromForm = async (formdata: FormData) => {
-  // required for mailchimp email body
   const images: MailImage[] = [];
 
   for (const [i, file] of formdata.getAll('scopeOfPosts').entries()) {
@@ -244,10 +243,6 @@ const generateMailContent = ({
   images: MailImage[];
   useImageB64?: boolean;
 }) => {
-  // convert undefine to false and keep bool with right value
-  // eslint-disable-next-line no-extra-boolean-cast
-  const isMailchimpEmail = !!!useImageB64; // default value false
-
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -290,7 +285,7 @@ const generateMailContent = ({
       images
         .filter((i) => i.filterName === 'scopeOfPosts')
         .map((image) => {
-          if (isMailchimpEmail) {
+          if (!useImageB64) {
             return `<img src="cid:${image.name}" style="max-width: 500px; display: block; margin: 10px 0;" />`;
           }
           return `<br/><img src="data:${image.type};base64,${image.content}" style="max-width: 100%; margin: 10px 0;" />`;
@@ -303,7 +298,7 @@ const generateMailContent = ({
       images
         .filter((i) => i.filterName === 'interactionWithPosts')
         .map((image) => {
-          if (isMailchimpEmail) {
+          if (!useImageB64) {
             return `<img src="cid:${image.name}" style="max-width: 500px; display: block; margin: 10px 0;" />`;
           }
           return `<br/><img src="data:${image.type};base64,${image.content}" style="max-width: 100%; margin: 10px 0;" />`;
@@ -320,7 +315,7 @@ const generateMailContent = ({
       images
         .filter((i) => i.filterName === 'averageStoryReach')
         .map((image) => {
-          if (isMailchimpEmail) {
+          if (!useImageB64) {
             return `<img src="cid:${image.name}" style="max-width: 500px; display: block; margin: 10px 0;" />`;
           }
           return `<br/><img src="data:${image.type};base64,${image.content}" style="max-width: 100%; margin: 10px 0;" />`;
@@ -333,7 +328,7 @@ const generateMailContent = ({
       images
         .filter((i) => i.filterName === 'interactionWithStories')
         .map((image) => {
-          if (isMailchimpEmail) {
+          if (!useImageB64) {
             return `<img src="cid:${image.name}" style="max-width: 500px; display: block; margin: 10px 0;" />`;
           }
           return `<br/><img src="data:${image.type};base64,${image.content}" style="max-width: 100%; margin: 10px 0;" />`;

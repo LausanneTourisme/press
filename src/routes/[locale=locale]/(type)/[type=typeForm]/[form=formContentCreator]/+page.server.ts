@@ -518,7 +518,6 @@ const sendFormByEmail = async ({
 };
 
 const getImagesFromForm = async (formdata: FormData) => {
-  // required for mailchimp email body
   const images: MailImage[] = [];
 
   // Handle Instagram subscriber screenshots (can be single or multiple)
@@ -589,9 +588,6 @@ const generateMailContent = ({
   useImageB64?: boolean;
   forPdf?: boolean;
 }) => {
-  // convert undefine to false and keep bool with right value
-  // eslint-disable-next-line no-extra-boolean-cast
-  const isMailchimpEmail = !!!useImageB64; // default value false
   // Email shows the country in the applicant's language; the PDF always in French
   const countryLocale: Locale = forPdf ? 'fr' : userLocale;
   if (forPdf) countries.registerLocale(fr);
@@ -649,7 +645,7 @@ const generateMailContent = ({
             (i) => i.socialNetwork === SocialNetworks.Instagram && i.category === 'subscriber'
           )
           .map((image) => {
-            if (isMailchimpEmail) {
+            if (!useImageB64) {
               return `<img src="cid:${image.name}" style="max-width: 500px; display: block; margin: 10px 0;" />`;
             }
             return `<br/><img src="data:${image.type};base64,${image.content}" style="max-width: 100%; margin: 10px 0;" />`;
@@ -666,7 +662,7 @@ const generateMailContent = ({
         images
           .filter((i) => i.socialNetwork === SocialNetworks.Instagram && i.category === 'account')
           .map((image) => {
-            if (isMailchimpEmail) {
+            if (!useImageB64) {
               return `<img src="cid:${image.name}" style="max-width: 500px; display: block; margin: 10px 0;" />`;
             }
             return `<br/><img src="data:${image.type};base64,${image.content}" style="max-width: 100%; margin: 10px 0;" />`;
@@ -692,7 +688,7 @@ const generateMailContent = ({
         images
           .filter((i) => i.socialNetwork === SocialNetworks.TikTok && i.category === 'subscriber')
           .map((image) => {
-            if (isMailchimpEmail) {
+            if (!useImageB64) {
               return `<img src="cid:${image.name}" style="max-width: 500px; display: block; margin: 10px 0;" />`;
             }
             return `<br/><img src="data:${image.type};base64,${image.content}" style="max-width: 100%; margin: 10px 0;" />`;
@@ -718,7 +714,7 @@ const generateMailContent = ({
         images
           .filter((i) => i.socialNetwork === SocialNetworks.YouTube && i.category === 'subscriber')
           .map((image) => {
-            if (isMailchimpEmail) {
+            if (!useImageB64) {
               return `<img src="cid:${image.name}" style="max-width: 500px; display: block; margin: 10px 0;" />`;
             }
             return `<br/><img src="data:${image.type};base64,${image.content}" style="max-width: 100%; margin: 10px 0;" />`;
